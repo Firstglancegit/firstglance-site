@@ -500,7 +500,7 @@ section{padding:56px 0}
       msg.textContent = 'Please add your name, business, a valid email and a phone number.';
       return;
     }
-    const live = /firstglance\.org\.uk$|netlify\.app$/.test(location.hostname);
+    const live = /firstglance\.org\.uk$|workers\.dev$/.test(location.hostname);
     if (!live) {
       msg.textContent = 'Thanks ' + name + '. This is a preview, so the form can’t send from here. Please email jack@firstglance.org.uk.';
       return;
@@ -508,8 +508,15 @@ section{padding:56px 0}
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     msg.textContent = 'Sending…';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(r => { if (!r.ok) throw new Error(r.status); form.reset(); msg.textContent = 'Thanks ' + name + '. Your request has been sent. You’ll get a confirmation email by the next morning, and I’ll call you within 2 working days.'; })
+    const data = Object.fromEntries(new FormData(form));
+    if (data['bot-field']) return;
+    delete data['bot-field']; delete data['form-name'];
+    data._subject = 'New free check request: ' + biz;
+    data._template = 'table';
+    data._replyto = email;
+    fetch('https://formsubmit.co/ajax/jack@firstglance.org.uk', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(r => r.json().then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error(r.status); }))
+      .then(() => { form.reset(); msg.textContent = 'Thanks ' + name + '. Your request has been sent, and I’ll call you within 2 working days.'; })
       .catch(() => { msg.textContent = 'Sorry, that didn’t send. Please email jack@firstglance.org.uk instead.'; })
       .finally(() => { btn.disabled = false; });
   });
