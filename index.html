@@ -79,6 +79,14 @@ nav a.cta:hover{background:var(--teal-d);color:#fff}
 .callouts li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:#E6F4F3}
 .callouts li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2Q10 10 18 10Q10 10 10 18Q10 10 2 10Q10 10 10 2Z'/%3E%3C/svg%3E") center/100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2Q10 10 18 10Q10 10 10 18Q10 10 2 10Q10 10 10 2Z'/%3E%3C/svg%3E") center/100% no-repeat}
 
+.reviews{padding:56px 0;border-bottom:1px solid var(--line)}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;background:#fff;margin:0}
+.rev .stars{font-size:1.05rem}
+.rev blockquote{margin:0;color:var(--ink);line-height:1.55}
+.rev figcaption{margin-top:auto;font-weight:600}
+.rev figcaption span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
 section{padding:76px 0}
 .head{display:grid;gap:12px;margin-bottom:34px;max-width:720px}
 .kicker{font-weight:700;color:var(--teal);font-family:var(--display)}
@@ -185,7 +193,7 @@ section{padding:56px 0}
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#evidence">Evidence</a>
+      <a href="#reviews">Reviews</a><a href="#evidence">Evidence</a>
       <a href="#how">How it works</a>
       <a class="cta" href="#contact">Free check</a>
     </nav>
@@ -222,6 +230,32 @@ section{padding:56px 0}
       </figure>
     </div>
   </div>
+
+  <section id="reviews" class="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">What clients say</span>
+        <h2 id="rev-h">Real reviews from our first clients.</h2>
+      </div>
+      <div class="revs">
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“We are really pleased with the website Jack has created for us at Newroom. He understood what we were looking for and brought our ideas to life. It’s been a pleasure working with him, and we couldn’t be happier with the end result. Thanks again, Jack, really appreciate all your hard work and would happily recommend you to others.”</blockquote>
+          <figcaption>Ian<span>Newroom, builders in Biggleswade</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“We tried to make the website in-house and thought it was okay, until we started using the new one. Booking is so much easier now, and everything looks far more professional and less cluttered, all while keeping the info we needed. When we need a change or update, Jack is fast to respond and makes sure we’re happy every time.”</blockquote>
+          <figcaption>Dawn<span>The Studio, bungee fitness</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Easy, fast and friendly service. Jack sorted everything. So glad I finally got this set up, and I’ve already seen an improvement after 2 weeks.”</blockquote>
+          <figcaption>Katy<span>Scentual Healing, candles</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
